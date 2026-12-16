@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 
 TEXT = """The Monday Chase List (Google Sheets)
 A=task, B=due, C=status, from row 2. Paste in any empty cell:
@@ -18,7 +17,7 @@ Call landlord|2026-01-05|Open|TODAY
 Renew domain|2026-01-09|Open|in 4d
 Checklist: blank dues skipped on purpose (blank=1899 without B<>""); text-typed dates never match, re-enter as real dates; status must read Done ("Completed" shows); keep formula outside A:C; commas=en-US locale."""
 
-out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
-out.mkdir(parents=True, exist_ok=True)
-(out / "entry.txt").write_text(TEXT, encoding="utf-8")
+path = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.txt")
+with open(path, "w", encoding="utf-8") as fh:
+    fh.write(TEXT)
 print(len(TEXT))
